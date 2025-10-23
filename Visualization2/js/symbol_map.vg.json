@@ -1,0 +1,99 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 600,
+  "height": 500,
+  "title": {
+    "text": "Esports Prize Money Per Capita by Malaysian State (2020-2024)",
+    "fontSize": 16,
+    "anchor": "middle"
+  },
+  "projection": {
+    "type": "mercator",
+    "center": [109, 4],
+    "scale": 2200
+  },
+  "layer": [
+    {
+      "data": {
+        "url": "https://raw.githubusercontent.com/FIT3179/Vega-Lite/main/7_others/oceans.topojson",
+        "format": {"type": "topojson", "feature": "oceans"}
+      },
+      "mark": {"type": "geoshape", "fill": "#e3f2fd"}
+    },
+    {
+      "data": {
+        "url": "https://raw.githubusercontent.com/FIT3179/Vega-Lite/main/2_symbol_map/js/WorldMapWithGraticules.topojson",
+        "format": {"type": "topojson", "feature": "ne_110m_graticules_30"}
+      },
+      "mark": {"type": "geoshape", "fill": null, "stroke": "lightgray", "strokeWidth": 0.5}
+    },
+    {
+      "data": {
+        "url": "https://geodata.ucdavis.edu/gadm/gadm4.1/json/gadm41_MYS_1.json"
+      },
+      "transform": [
+        {
+          "lookup": "properties.NAME_1",
+          "from": {
+            "data": {
+              "values": [
+                {"State": "Johor", "Prize_Money_Per_Capita": 2.59, "Total_Prize_Money": 98000, "Players": 29},
+                {"State": "Kedah", "Prize_Money_Per_Capita": 0.69, "Total_Prize_Money": 15000, "Players": 8},
+                {"State": "Kelantan", "Prize_Money_Per_Capita": 0.42, "Total_Prize_Money": 8000, "Players": 4},
+                {"State": "Melaka", "Prize_Money_Per_Capita": 1.29, "Total_Prize_Money": 12000, "Players": 6},
+                {"State": "Negeri Sembilan", "Prize_Money_Per_Capita": 1.59, "Total_Prize_Money": 18000, "Players": 9},
+                {"State": "Pahang", "Prize_Money_Per_Capita": 0.83, "Total_Prize_Money": 14000, "Players": 7},
+                {"State": "Pulau Pinang", "Prize_Money_Per_Capita": 4.23, "Total_Prize_Money": 75000, "Players": 23},
+                {"State": "Perak", "Prize_Money_Per_Capita": 1.12, "Total_Prize_Money": 28000, "Players": 12},
+                {"State": "Perlis", "Prize_Money_Per_Capita": 0.78, "Total_Prize_Money": 2000, "Players": 2},
+                {"State": "Sabah", "Prize_Money_Per_Capita": 1.15, "Total_Prize_Money": 45000, "Players": 15},
+                {"State": "Sarawak", "Prize_Money_Per_Capita": 1.84, "Total_Prize_Money": 52000, "Players": 18},
+                {"State": "Selangor", "Prize_Money_Per_Capita": 8.34, "Total_Prize_Money": 545000, "Players": 87},
+                {"State": "Terengganu", "Prize_Money_Per_Capita": 0.71, "Total_Prize_Money": 9000, "Players": 5},
+                {"State": "W.P. Kuala Lumpur", "Prize_Money_Per_Capita": 14.38, "Total_Prize_Money": 285000, "Players": 56},
+                {"State": "W.P. Putrajaya", "Prize_Money_Per_Capita": 0.43, "Total_Prize_Money": 500, "Players": 1},
+                {"State": "W.P. Labuan", "Prize_Money_Per_Capita": 0.30, "Total_Prize_Money": 300, "Players": 1}
+              ]
+            },
+            "key": "State",
+            "fields": ["Prize_Money_Per_Capita", "Total_Prize_Money", "Players"]
+          }
+        },
+        {
+          "calculate": "datum.Prize_Money_Per_Capita == null ? 0 : datum.Prize_Money_Per_Capita",
+          "as": "Prize Money Per Capita (USD)"
+        }
+      ],
+      "mark": {
+        "type": "geoshape",
+        "stroke": "white",
+        "strokeWidth": 1
+      },
+      "encoding": {
+        "color": {
+          "field": "Prize Money Per Capita (USD)",
+          "type": "quantitative",
+          "scale": {
+            "type": "threshold",
+            "domain": [0.5, 1, 2, 5, 10],
+            "scheme": "blues"
+          },
+          "legend": {
+            "title": "Prize Money Per Capita (USD)",
+            "orient": "bottom-right",
+            "format": ".2f"
+          }
+        },
+        "tooltip": [
+          {"field": "properties.NAME_1", "type": "nominal", "title": "State"},
+          {"field": "Prize Money Per Capita (USD)", "type": "quantitative", "title": "Prize Money Per Capita (USD)", "format": ".2f"},
+          {"field": "Total_Prize_Money", "type": "quantitative", "title": "Total Prize Money (USD)", "format": ",.0f"},
+          {"field": "Players", "type": "quantitative", "title": "Professional Players"}
+        ]
+      }
+    }
+  ],
+  "config": {
+    "view": {"stroke": null}
+  }
+}
